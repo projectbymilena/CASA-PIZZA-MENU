@@ -84,6 +84,30 @@
         }
 
         html { scroll-behavior: smooth; }
+
+        /* Video container styling for professional look */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.05) saturate(1.1);
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.05), transparent, rgba(0,0,0,0.1));
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -109,40 +133,32 @@
         </div>
     </nav>
 
-    <!-- Hero Section with Video as Text Background -->
-    <section class="relative min-h-screen flex items-center pt-20">
-        <div class="max-w-7xl mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-16 px-8">
+        <div class="max-w-7xl mx-auto space-y-12">
             
-            <!-- Left Content -->
-            <div class="relative z-10 space-y-8">
-                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#c23b22] mb-2">Premium Plagg</span>
-                <h1 class="text-6xl md:text-8xl font-black text-[#1a1a1a] leading-[0.9] tracking-tight">
+            <!-- Title Section -->
+            <div class="text-center space-y-6 max-w-4xl mx-auto">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.3em] text-[#c23b22] mb-2">Premium Plagg</span>
+                <h1 class="text-7xl md:text-9xl font-black text-[#1a1a1a] leading-[0.85] tracking-tight">
                     LAYERED<br>WITH<br><span class="serif italic font-normal">FLAVOR</span>
                 </h1>
-                <p class="text-lg text-[#1a1a1a]/60 max-w-md leading-relaxed">
+                <p class="text-lg text-[#1a1a1a]/60 max-w-xl mx-auto leading-relaxed">
                     Experience the art of Neapolitan pizza making. Wood-fired perfection, layered with passion and the finest ingredients sourced from Italy.
                 </p>
-                <div class="flex gap-4 pt-4">
-                    <button onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})" class="btn-primary px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs shadow-lg">
-                        View Menu
-                    </button>
-                    <button class="px-8 py-4 rounded-full border border-[#1a1a1a]/20 font-bold uppercase tracking-wider text-xs hover:bg-[#1a1a1a] hover:text-white transition-all">
-                        Our Story
-                    </button>
-                </div>
             </div>
 
-            <!-- Right Content: Video replacing static image -->
-            <div class="relative h-[500px] md:h-[600px] w-full bg-white rounded-sm shadow-2xl overflow-hidden border border-[#1a1a1a]/5 group">
-                <!-- The video animation placed exactly where the text/image would be -->
-                <video autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover">
+            <!-- Large Horizontal Video Section -->
+            <div class="video-container">
+                <video autoplay muted loop playsinline>
                     <source src="https://cdn.shopify.com/videos/c/o/v/c7653c5da1c34e628ccb38e1606cb14b.mp4" type="video/mp4">
                 </video>
+                <div class="video-overlay"></div>
                 
-                <!-- Minimal UI overlay to match the screenshot's aesthetic -->
-                <div class="absolute bottom-6 right-6 flex gap-2">
-                    <div class="w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-white transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#1a1a1a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <!-- Minimal UI overlay -->
+                <div class="absolute bottom-8 right-8 flex gap-3">
+                    <div class="w-12 h-12 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:bg-white transition-colors group">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#1a1a1a] group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
