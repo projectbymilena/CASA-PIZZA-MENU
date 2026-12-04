@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forno Nero | Artisan Pizza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://api.fontsource.org/v1/css/google/playfair-display.css" rel="stylesheet">
+    <link href="https://api.fontsource.org/v1/css/google/outfit.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #f4f1ea; /* Warm off-white/cream */
+            --color-text: #1a1a1a; /* Dark charcoal */
+            --color-accent: #c23b22; /* Tomato red accent */
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+        .nav-minimal {
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-scrolled {
+            background: rgba(244, 241, 234, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background-color: var(--color-text);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        .pizza-card {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.08);
+        }
+
+        .img-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-wrapper img {
+            transition: transform 0.8s ease;
+        }
+
+        .pizza-card:hover .img-wrapper img {
+            transform: scale(1.03);
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 nav-minimal px-8 py-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-xl font-black tracking-tighter uppercase text-[#1a1a1a]">FORNO NERO</span>
+            </div>
+            <div class="hidden md:flex gap-12 text-xs font-bold uppercase tracking-widest text-[#1a1a1a]/60">
+                <a href="#menu" class="hover:text-[#1a1a1a] transition-colors">Menu</a>
+                <a href="#" class="hover:text-[#1a1a1a] transition-colors">Craft</a>
+                <a href="#" class="hover:text-[#1a1a1a] transition-colors">Ingredients</a>
+                <a href="#" class="hover:text-[#1a1a1a] transition-colors">Story</a>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button class="text-xs font-bold uppercase tracking-widest hover:text-[#c23b22] transition-colors">Log In</button>
+                <button class="bg-[#1a1a1a] text-white px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-[#c23b22] transition-all">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video as Text Background -->
+    <section class="relative min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left Content -->
+            <div class="relative z-10 space-y-8">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#c23b22] mb-2">Premium Plagg</span>
+                <h1 class="text-6xl md:text-8xl font-black text-[#1a1a1a] leading-[0.9] tracking-tight">
+                    LAYERED<br>WITH<br><span class="serif italic font-normal">FLAVOR</span>
+                </h1>
+                <p class="text-lg text-[#1a1a1a]/60 max-w-md leading-relaxed">
+                    Experience the art of Neapolitan pizza making. Wood-fired perfection, layered with passion and the finest ingredients sourced from Italy.
+                </p>
+                <div class="flex gap-4 pt-4">
+                    <button onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})" class="btn-primary px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs shadow-lg">
+                        View Menu
+                    </button>
+                    <button class="px-8 py-4 rounded-full border border-[#1a1a1a]/20 font-bold uppercase tracking-wider text-xs hover:bg-[#1a1a1a] hover:text-white transition-all">
+                        Our Story
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Content: Video replacing static image -->
+            <div class="relative h-[500px] md:h-[600px] w-full bg-white rounded-sm shadow-2xl overflow-hidden border border-[#1a1a1a]/5 group">
+                <!-- The video animation placed exactly where the text/image would be -->
+                <video autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover">
+                    <source src="https://cdn.shopify.com/videos/c/o/v/c7653c5da1c34e628ccb38e1606cb14b.mp4" type="video/mp4">
+                </video>
+                
+                <!-- Minimal UI overlay to match the screenshot's aesthetic -->
+                <div class="absolute bottom-6 right-6 flex gap-2">
+                    <div class="w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-sm cursor-pointer hover:bg-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#1a1a1a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <main id="menu" class="flex-grow py-24 px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 border-b border-[#1a1a1a]/10 pb-8">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black text-[#1a1a1a] mb-2 uppercase tracking-tight">
+                        Signature <span class="serif italic normal-case">Pizzas</span>
+                    </h2>
+                    <p class="text-[#1a1a1a]/50 text-sm">Handcrafted daily using traditional methods.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="w-10 h-10 rounded-full border border-[#1a1a1a]/10 flex items-center justify-center hover:bg-[#1a1a1a] hover:text-white transition-all">←</button>
+                    <button class="w-10 h-10 rounded-full border border-[#1a1a1a]/10 flex items-center justify-center hover:bg-[#1a1a1a] hover:text-white transition-all">→</button>
+                </div>
+            </div>
+
+            <!-- Grid Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="pizza-grid">
+                <!-- Items injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a1a1a] text-[#f4f1ea] py-20 mt-12">
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-6">FORNO NERO</h3>
+                <p class="text-gray-400 leading-relaxed max-w-sm text-sm">
+                    Crafting authentic Italian experiences with a modern twist. Every pizza tells a story of passion, precision, and premium ingredients.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-[#c23b22] mb-6">Hours</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li class="flex justify-between"><span>Mon - Thu</span> <span>11am - 10pm</span></li>
+                    <li class="flex justify-between"><span>Fri - Sat</span> <span>11am - 11pm</span></li>
+                    <li class="flex justify-between"><span>Sunday</span> <span>12pm - 9pm</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-[#c23b22] mb-6">Contact</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li>123 Culinary Avenue</li>
+                    <li>New York, NY 10012</li>
+                    <li class="pt-2 text-white font-bold">(212) 555-0199</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-white/10 text-center text-gray-600 text-xs uppercase tracking-widest">
+            &copy; 2026 Forno Nero Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+                nav.classList.remove('py-6');
+                nav.classList.add('py-4');
+            } else {
+                nav.classList.remove('nav-scrolled');
+                nav.classList.remove('py-4');
+                nav.classList.add('py-6');
+            }
+        });
+
+        const pizzas = [
+            {
+                id: 1,
+                name: "Margherita DOP",
+                desc: "San Marzano tomato sauce, buffalo mozzarella, fresh basil, extra virgin olive oil.",
+                price: "$18",
+                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/IMG_7025.png?v=1796386785"
+            },
+            {
+                id: 2,
+                name: "Quattro Formaggi",
+                desc: "Gorgonzola, Mozzarella, Fontina, Parmigiano Reggiano, white truffle oil.",
+                price: "$24",
+                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/IMG_7026.png?v=1796386784"
+            },
+            {
+                id: 3,
+                name: "Prosciutto e Rucola",
+                desc: "Prosciutto di Parma, fresh arugula, shaved parmesan, balsamic glaze.",
+                price: "$26",
+                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/IMG_7023.png?v=1796386783"
+            },
+            {
+                id: 4,
+                name: "Funghi Porcini",
+                desc: "Wild porcini mushrooms, garlic confit, thyme, cream base, mozzarella.",
+                price: "$23",
+                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/IMG_7024.png?v=1796386782"
+            },
+            {
+                id: 5,
+                name: "Capricciosa",
+                desc: "Artichokes, mushrooms, ham, black olives, mozzarella, classic red base.",
+                price: "$21",
+                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/IMG_7027.png?v=1796386782"
+            },
+            {
+                id: 6,
+                name: "Diavola",
+                desc: "Spicy salami, fresh chili, mozzarella fior di latte, San Marzano sauce.",
+                price: "$22",
+                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/IMG_7025.png?v=1796386785"
+            }
+        ];
+
+        function loadMenu() {
+            const grid = document.getElementById('pizza-grid');
+            
+            for (const pizza of pizzas) {
+                const card = document.createElement('div');
+                card.className = 'pizza-card rounded-sm overflow-hidden flex flex-col relative group';
+                
+                card.innerHTML = `
+                    <div class="img-wrapper aspect-[4/3] bg-[#f5f0eb]">
+                        <img src="${pizza.image}" alt="${pizza.name}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-[#1a1a1a] px-3 py-1.5 rounded-full text-xs font-black shadow-sm border border-[#1a1a1a]/10">
+                            ${pizza.price}
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-black text-[#1a1a1a] mb-2 uppercase tracking-tight">${pizza.name}</h3>
+                        <p class="text-[#1a1a1a]/50 text-sm mb-6 leading-relaxed flex-grow">${pizza.desc}</p>
+                        <button onclick="addToCart(this)" class="w-full py-3 btn-primary rounded-full font-bold uppercase tracking-wider text-xs shadow-md flex items-center justify-center gap-2 group-btn">
+                            <span>Add to Order</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 transition-transform group-btn-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            }
+        }
+
+        function addToCart(btn) {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<span class="text-white">Added!</span>`;
+            btn.style.backgroundColor = "#c23b22";
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.backgroundColor = "";
+            }, 1500);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadMenu);
+    </script>
+</body>
+</html>
