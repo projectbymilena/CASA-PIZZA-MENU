@@ -15,6 +15,7 @@
             --color-bg: #ffffff;
             --color-text: #1a1a1a;
             --color-accent: #c23b22;
+            --color-cream: #f8f6f1;
         }
 
         * {
@@ -23,7 +24,7 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 110px;
+            scroll-padding-top: 90px;
         }
 
         body {
@@ -31,6 +32,7 @@
             background-color: var(--color-bg);
             color: var(--color-text);
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         h1, h2, h3, .serif {
@@ -38,7 +40,7 @@
         }
 
         ::-webkit-scrollbar {
-            width: 6px;
+            width: 8px;
         }
 
         ::-webkit-scrollbar-track {
@@ -47,7 +49,7 @@
 
         ::-webkit-scrollbar-thumb {
             background: #ccc;
-            border-radius: 3px;
+            border-radius: 4px;
         }
 
         /* NAVIGATION */
@@ -58,19 +60,22 @@
 
         .nav-scrolled {
             background: rgba(255, 255, 255, 0.97);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
         }
 
         .btn-primary {
             background-color: var(--color-text);
             color: #fff;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         .btn-primary:hover {
             background-color: var(--color-accent);
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(194, 59, 34, 0.2);
         }
 
         /* MENU DROPDOWN */
@@ -81,19 +86,19 @@
 
         .dropdown-menu {
             position: absolute;
-            top: calc(100% + 12px);
+            top: calc(100% + 16px);
             left: 0;
-            width: 300px;
+            width: 320px;
             background: #fff;
-            border: 1px solid rgba(0,0,0,0.07);
-            box-shadow: 0 18px 45px rgba(0,0,0,0.10);
-            padding: 15px 0;
-            border-radius: 3px;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+            padding: 16px 0;
+            border-radius: 6px;
             z-index: 100;
             opacity: 0;
             visibility: hidden;
             transform: translateY(10px);
-            transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+            transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
         }
 
         .dropdown-menu.open {
@@ -105,25 +110,27 @@
         .dropdown-link {
             display: flex;
             align-items: center;
-            gap: 13px;
-            padding: 13px 22px;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.07em;
+            gap: 14px;
+            padding: 14px 24px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
             color: #1a1a1a;
             transition: all .2s ease;
+            text-decoration: none;
         }
 
         .dropdown-link span {
-            font-size: 9px;
+            font-size: 10px;
             color: #aaa;
-            font-weight: 400;
+            font-weight: 500;
+            min-width: 20px;
         }
 
         .dropdown-link:hover {
-            background: #f7f5f1;
+            background: var(--color-cream);
             color: var(--color-accent);
-            padding-left: 28px;
+            padding-left: 30px;
         }
 
         #menu-arrow {
@@ -134,30 +141,75 @@
             transform: rotate(180deg);
         }
 
+        /* HERO VIDEO SECTION */
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8rem 2rem 5rem;
+            background: linear-gradient(to bottom, #ffffff, var(--color-cream));
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1500px;
+            aspect-ratio: 16 / 9;
+            background: #e5e5e5;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.15);
+            transform: translateZ(0);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.05) saturate(1.1);
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.08), transparent 30%);
+            pointer-events: none;
+        }
+
         /* PIZZA CARDS */
 
         .pizza-card {
             background: #ffffff;
-            border: 1px solid rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.04);
+            border-radius: 8px;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
         }
 
         .pizza-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.08);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1);
         }
 
         .img-wrapper {
             overflow: hidden;
             position: relative;
+            aspect-ratio: 4/3;
+            background: #f3f0ea;
         }
 
         .img-wrapper img {
-            transition: transform 0.8s ease;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .pizza-card:hover .img-wrapper img {
-            transform: scale(1.03);
+            transform: scale(1.05);
         }
 
         /* FRESH PIZZA STEAM */
@@ -182,85 +234,16 @@
             animation: pizzaSteam 3.8s ease-in-out infinite;
         }
 
-        .steam-wisp:nth-child(1) {
-            left: 39%;
-            height: 65px;
-            animation-delay: 0s;
-        }
-
-        .steam-wisp:nth-child(2) {
-            left: 48%;
-            height: 90px;
-            animation-delay: 1.15s;
-        }
-
-        .steam-wisp:nth-child(3) {
-            left: 57%;
-            height: 72px;
-            animation-delay: 2.25s;
-        }
-
-        .steam-wisp:nth-child(4) {
-            left: 65%;
-            height: 60px;
-            animation-delay: .6s;
-        }
+        .steam-wisp:nth-child(1) { left: 39%; height: 65px; animation-delay: 0s; }
+        .steam-wisp:nth-child(2) { left: 48%; height: 90px; animation-delay: 1.15s; }
+        .steam-wisp:nth-child(3) { left: 57%; height: 72px; animation-delay: 2.25s; }
+        .steam-wisp:nth-child(4) { left: 65%; height: 60px; animation-delay: .6s; }
 
         @keyframes pizzaSteam {
-            0% {
-                transform: translate3d(0, 15px, 0) scale(.65) rotate(-8deg);
-                opacity: 0;
-            }
-
-            18% {
-                opacity: .55;
-            }
-
-            55% {
-                transform: translate3d(-9px, -48px, 0) scale(1.05) rotate(8deg);
-                opacity: .38;
-            }
-
-            100% {
-                transform: translate3d(10px, -115px, 0) scale(1.35) rotate(-7deg);
-                opacity: 0;
-            }
-        }
-
-        /* HERO VIDEO SECTION */
-
-        .hero-section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 8rem 2rem 4rem;
-        }
-
-        .video-container {
-            position: relative;
-            width: 100%;
-            max-width: 1400px;
-            aspect-ratio: 16 / 9;
-            background: #f0f0f0;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.15);
-        }
-
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: contrast(1.05) saturate(1.1);
-        }
-
-        .video-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.1), transparent 20%);
-            pointer-events: none;
+            0% { transform: translate3d(0, 15px, 0) scale(.65) rotate(-8deg); opacity: 0; }
+            18% { opacity: .55; }
+            55% { transform: translate3d(-9px, -48px, 0) scale(1.05) rotate(8deg); opacity: .38; }
+            100% { transform: translate3d(10px, -115px, 0) scale(1.35) rotate(-7deg); opacity: 0; }
         }
 
         /* ORDER DRAWER */
@@ -268,11 +251,12 @@
         .cart-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.45);
+            background: rgba(0,0,0,0.5);
             z-index: 200;
             opacity: 0;
             visibility: hidden;
-            transition: opacity .35s ease, visibility .35s ease;
+            transition: opacity .4s ease, visibility .4s ease;
+            backdrop-filter: blur(4px);
         }
 
         .cart-overlay.open {
@@ -284,7 +268,7 @@
             position: fixed;
             top: 0;
             right: 0;
-            width: 440px;
+            width: 460px;
             max-width: 100%;
             height: 100vh;
             height: 100dvh;
@@ -293,8 +277,8 @@
             display: flex;
             flex-direction: column;
             transform: translateX(100%);
-            transition: transform .4s cubic-bezier(.22,.61,.36,1);
-            box-shadow: -15px 0 50px rgba(0,0,0,.12);
+            transition: transform .45s cubic-bezier(.22,.61,.36,1);
+            box-shadow: -20px 0 60px rgba(0,0,0,0.15);
         }
 
         .cart-drawer.open {
@@ -302,61 +286,65 @@
         }
 
         .cart-header {
-            padding: 28px 30px;
+            padding: 30px 32px;
             border-bottom: 1px solid #eee;
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
         }
 
         .cart-close {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border: 1px solid #e5e5e5;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 21px;
+            font-size: 20px;
             transition: .2s;
+            flex-shrink: 0;
         }
 
         .cart-close:hover {
             background: #1a1a1a;
             color: white;
+            border-color: #1a1a1a;
         }
 
         .cart-items {
             flex: 1;
             overflow-y: auto;
-            padding: 10px 30px 30px;
+            padding: 10px 32px 32px;
         }
 
         .cart-item {
             display: grid;
-            grid-template-columns: 92px 1fr;
-            gap: 16px;
-            padding: 22px 0;
-            border-bottom: 1px solid #eee;
+            grid-template-columns: 95px 1fr;
+            gap: 18px;
+            padding: 24px 0;
+            border-bottom: 1px solid #f0f0f0;
         }
 
         .cart-item img {
-            width: 92px;
-            height: 92px;
+            width: 95px;
+            height: 95px;
             object-fit: cover;
+            border-radius: 6px;
         }
 
         .cart-item-name {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
             text-transform: uppercase;
-            line-height: 1.5;
-            letter-spacing: .03em;
+            line-height: 1.4;
+            letter-spacing: .02em;
         }
 
         .cart-item-price {
             font-size: 13px;
-            margin-top: 7px;
+            margin-top: 8px;
+            color: #666;
         }
 
         .quantity-control {
@@ -364,14 +352,17 @@
             align-items: center;
             border: 1px solid #e5e5e5;
             width: fit-content;
-            margin-top: 12px;
+            margin-top: 14px;
+            border-radius: 4px;
+            overflow: hidden;
         }
 
         .quantity-control button {
-            width: 30px;
-            height: 29px;
+            width: 32px;
+            height: 32px;
             font-size: 16px;
             transition: .2s;
+            background: #fff;
         }
 
         .quantity-control button:hover {
@@ -379,16 +370,21 @@
         }
 
         .quantity-control span {
-            min-width: 30px;
+            min-width: 32px;
             text-align: center;
             font-size: 12px;
+            font-weight: 600;
         }
 
         .remove-item {
-            font-size: 10px;
+            font-size: 11px;
             color: #999;
             text-decoration: underline;
-            margin-top: 9px;
+            margin-top: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
         }
 
         .remove-item:hover {
@@ -397,7 +393,7 @@
 
         .cart-footer {
             border-top: 1px solid #eee;
-            padding: 25px 30px 30px;
+            padding: 28px 32px 32px;
             background: #fff;
         }
 
@@ -405,40 +401,43 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 13px;
-            margin-bottom: 13px;
+            font-size: 14px;
+            margin-bottom: 14px;
             color: #666;
         }
 
         .cart-total-row.final {
             color: #1a1a1a;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 800;
-            padding-top: 15px;
+            padding-top: 16px;
             border-top: 1px solid #eee;
-            margin-top: 15px;
-            margin-bottom: 20px;
+            margin-top: 16px;
+            margin-bottom: 24px;
         }
 
         .checkout-button {
             width: 100%;
             background: #1a1a1a;
             color: white;
-            padding: 16px;
-            border-radius: 30px;
-            font-size: 11px;
+            padding: 18px;
+            border-radius: 50px;
+            font-size: 12px;
             font-weight: 700;
             letter-spacing: .15em;
             text-transform: uppercase;
             transition: .3s;
+            border: none;
+            cursor: pointer;
         }
 
         .checkout-button:hover {
             background: #c23b22;
+            transform: translateY(-1px);
         }
 
         .empty-cart {
-            min-height: 280px;
+            min-height: 300px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -449,9 +448,9 @@
 
         .empty-cart p {
             font-family: 'Playfair Display', serif;
-            font-size: 22px;
+            font-size: 24px;
             color: #1a1a1a;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         /* MOBILE */
@@ -459,11 +458,12 @@
         @media (max-width: 767px) {
             .hero-section {
                 min-height: auto;
-                padding: 8rem 1rem 3rem;
+                padding: 7rem 1rem 4rem;
             }
 
             .video-container {
                 aspect-ratio: 4 / 3;
+                border-radius: 8px;
             }
 
             .dropdown-menu {
@@ -479,25 +479,15 @@
                 width: 100%;
             }
 
-            .cart-header {
-                padding: 22px 20px;
-            }
-
-            .cart-items {
-                padding-left: 20px;
-                padding-right: 20px;
-            }
-
-            .cart-footer {
-                padding: 20px;
+            .cart-header, .cart-items, .cart-footer {
+                padding-left: 24px;
+                padding-right: 24px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .steam-wisp {
-                animation: none;
-                display: none;
-            }
+            .steam-wisp { animation: none; display: none; }
+            * { transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
@@ -505,51 +495,39 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- NAVIGATION -->
-
-    <nav id="navbar" class="fixed w-full z-50 nav-minimal px-8 py-6">
-
+    <nav id="navbar" class="fixed w-full z-50 nav-minimal px-8 py-6 bg-white/90 backdrop-blur-sm">
         <div class="max-w-[1600px] mx-auto flex justify-between items-center">
-
             <div class="flex items-center gap-8">
-
-                <span class="text-lg font-black tracking-tighter uppercase text-[#1a1a1a] whitespace-nowrap">
+                <a href="#" class="text-lg font-black tracking-tighter uppercase text-[#1a1a1a] whitespace-nowrap hover:opacity-80 transition-opacity">
                     CASA PIZZA
-                </span>
+                </a>
 
                 <div class="menu-item relative">
-
                     <button
                         id="menu-toggle"
                         type="button"
                         aria-expanded="false"
                         aria-controls="pizza-dropdown"
-                        class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1a1a1a] hover:text-[#c23b22] transition-colors py-3"
+                        class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1a1a1a] hover:text-[#c23b22] transition-colors py-3 focus:outline-none"
                     >
                         MENU
-
                         <svg id="menu-arrow" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path d="M6 9l6 6 6-6"/>
                         </svg>
                     </button>
 
                     <div id="pizza-dropdown" class="dropdown-menu">
-
                         <div class="px-6 pb-3 mb-2 border-b border-black/10">
-                            <span class="text-[9px] tracking-[0.25em] font-bold text-black/40 uppercase">
-                                Explore Our Menu
-                            </span>
+                            <span class="text-[9px] tracking-[0.25em] font-bold text-black/40 uppercase">Explore Our Menu</span>
                         </div>
-
                         <a href="#burrata" class="dropdown-link"><span>01</span> BURRATA & PESTO PIZZA</a>
                         <a href="#quattro" class="dropdown-link"><span>02</span> QUATTRO FORMAGGI</a>
                         <a href="#pepperoni" class="dropdown-link"><span>03</span> PEPPERONI</a>
                         <a href="#prosciutto" class="dropdown-link"><span>04</span> PROSCIUTTO & ARUGULA PIZZA</a>
                         <a href="#foresta" class="dropdown-link"><span>05</span> FORESTA PIZZA</a>
                         <a href="#ham" class="dropdown-link"><span>06</span> HAM & MUSHROOM PIZZA</a>
-
                     </div>
                 </div>
-
             </div>
 
             <div class="hidden md:flex gap-12 text-xs font-bold uppercase tracking-widest text-[#1a1a1a]/60">
@@ -559,29 +537,22 @@
             </div>
 
             <div class="flex gap-4 items-center">
-                <button class="text-xs font-bold uppercase tracking-widest hover:text-[#c23b22] transition-colors">
-                    Log In
-                </button>
-
-                <button class="bg-[#1a1a1a] text-white px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-[#c23b22] transition-all">
-                    Sign Up
+                <button class="text-xs font-bold uppercase tracking-widest hover:text-[#c23b22] transition-colors hidden sm:block">Log In</button>
+                <button onclick="openCart()" class="bg-[#1a1a1a] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-[#c23b22] transition-all flex items-center gap-2">
+                    Order <span id="nav-cart-count">(0)</span>
                 </button>
             </div>
-
         </div>
     </nav>
 
-
-    <!-- HERO SECTION WITH VIDEO CENTERED AND TEXT BELOW -->
-
+    <!-- HERO SECTION -->
     <section class="hero-section">
-
         <div class="w-full max-w-[1600px] mx-auto space-y-12">
-
+            
             <!-- VIDEO FULL WIDTH -->
-            <div class="w-full">
-                <div class="video-container group">
-                    <video autoplay muted loop playsinline>
+            <div class="w-full group">
+                <div class="video-container">
+                    <video autoplay muted loop playsinline poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
                         <source src="https://cdn.shopify.com/videos/c/o/v/bf2389aa923646179a0c5a0bb267a3d8.mp4" type="video/mp4">
                     </video>
                     <div class="video-overlay"></div>
@@ -589,663 +560,318 @@
             </div>
 
             <!-- TEXT UNDER VIDEO -->
-            <div class="text-center max-w-xl mx-auto space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-8 animate-fade-up">
                 <div>
-                    <span class="block text-[10px] font-bold uppercase tracking-widest text-[#1a1a1a]/40 mb-3">
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#c23b22] mb-4">
                         PRODUCT 01
                     </span>
-                    <p class="text-sm text-[#1a1a1a]/70 leading-relaxed">
+                    <p class="text-base text-[#1a1a1a]/70 leading-relaxed font-light">
                         Hand-stretched and rested for 48 hours, our dough starts soft, airy and full of character.
                     </p>
                 </div>
                 <button
                     onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})"
-                    class="btn-primary px-8 py-3 rounded-full font-bold uppercase tracking-wider text-xs shadow-md"
+                    class="btn-primary px-10 py-4 rounded-full font-bold uppercase tracking-wider text-xs shadow-lg"
                 >
                     Order Now
                 </button>
             </div>
 
         </div>
-
     </section>
 
+    <!-- INTRO STRIP -->
+    <section id="craft" class="py-20 bg-[var(--color-cream)]">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#1a1a1a]/40 mb-4">Our Philosophy</span>
+            <h2 class="text-3xl md:text-4xl font-medium mb-6">Simple ingredients. Extraordinary flavour.</h2>
+            <p class="text-[#1a1a1a]/60 leading-relaxed max-w-2xl mx-auto">
+                We believe a great pizza begins with quality ingredients, careful preparation and the warmth of sharing something delicious. Every pizza is made to bring a little piece of Italy to your table.
+            </p>
+        </div>
+    </section>
 
     <!-- PIZZA MENU -->
-
-    <main id="menu" class="flex-grow py-24 px-8 relative">
-
+    <main id="menu" class="flex-grow py-32 px-8 relative">
         <div class="max-w-7xl mx-auto">
-
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 border-b border-[#1a1a1a]/10 pb-8">
-
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6 border-b border-[#1a1a1a]/10 pb-8">
                 <div>
-
-                    <h2 class="text-4xl md:text-5xl font-black text-[#1a1a1a] mb-2 uppercase tracking-tight">
-                        Signature
-                        <span class="serif italic normal-case">Pizzas</span>
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#c23b22] mb-3">The Collection</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-[#1a1a1a] mb-3 uppercase tracking-tight">
+                        Signature <span class="serif italic normal-case font-normal">Pizzas</span>
                     </h2>
-
-                    <p class="text-[#1a1a1a]/50 text-sm">
-                        Handcrafted daily using traditional methods.
-                    </p>
-
+                    <p class="text-[#1a1a1a]/50 text-sm">Handcrafted daily using traditional methods.</p>
                 </div>
-
-                <div class="flex gap-2">
-
-                    <button type="button" aria-label="Previous pizzas" onclick="scrollPizzaGrid(-1)" class="w-10 h-10 rounded-full border border-[#1a1a1a]/10 flex items-center justify-center hover:bg-[#1a1a1a] hover:text-white transition-all">
-                        ←
-                    </button>
-
-                    <button type="button" aria-label="Next pizzas" onclick="scrollPizzaGrid(1)" class="w-10 h-10 rounded-full border border-[#1a1a1a]/10 flex items-center justify-center hover:bg-[#1a1a1a] hover:text-white transition-all">
-                        →
-                    </button>
-
+                <div class="flex gap-3">
+                    <button type="button" aria-label="Previous pizzas" onclick="scrollPizzaGrid(-1)" class="w-12 h-12 rounded-full border border-[#1a1a1a]/10 flex items-center justify-center hover:bg-[#1a1a1a] hover:text-white transition-all text-lg">←</button>
+                    <button type="button" aria-label="Next pizzas" onclick="scrollPizzaGrid(1)" class="w-12 h-12 rounded-full border border-[#1a1a1a]/10 flex items-center justify-center hover:bg-[#1a1a1a] hover:text-white transition-all text-lg">→</button>
                 </div>
-
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="pizza-grid">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="pizza-grid">
                 <!-- Pizza cards generated by JavaScript -->
             </div>
-
         </div>
-
     </main>
 
-
     <!-- FOOTER -->
-
-    <footer class="bg-[#1a1a1a] text-[#ffffff] py-20 mt-12">
-
-        <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
-
+    <footer class="bg-[#1a1a1a] text-[#ffffff] py-24 mt-12">
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-16">
             <div class="md:col-span-2">
-                <h3 class="text-2xl font-black uppercase tracking-tighter mb-6">
-                    CASA PIZZA
-                </h3>
-
+                <h3 class="text-2xl font-black uppercase tracking-tighter mb-6">CASA PIZZA</h3>
                 <p class="text-gray-400 leading-relaxed max-w-sm text-sm">
                     Crafting authentic Italian experiences with a modern twist. Every pizza tells a story of passion, precision, and premium ingredients.
                 </p>
             </div>
-
             <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-[#c23b22] mb-6">
-                    Hours
-                </h4>
-
-                <ul class="space-y-3 text-gray-400 text-sm">
-                    <li class="flex justify-between"><span>Mon - Thu</span><span>11am - 10pm</span></li>
-                    <li class="flex justify-between"><span>Fri - Sat</span><span>11am - 11pm</span></li>
-                    <li class="flex justify-between"><span>Sunday</span><span>12pm - 9pm</span></li>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-[#c23b22] mb-6">Hours</h4>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li class="flex justify-between border-b border-white/5 pb-2"><span>Mon - Thu</span><span>11am - 10pm</span></li>
+                    <li class="flex justify-between border-b border-white/5 pb-2"><span>Fri - Sat</span><span>11am - 11pm</span></li>
+                    <li class="flex justify-between pt-2"><span>Sunday</span><span>12pm - 9pm</span></li>
                 </ul>
             </div>
-
             <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-[#c23b22] mb-6">
-                    Contact
-                </h4>
-
-                <ul class="space-y-3 text-gray-400 text-sm">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-[#c23b22] mb-6">Contact</h4>
+                <ul class="space-y-4 text-gray-400 text-sm">
                     <li>123 Culinary Avenue</li>
                     <li>New York, NY 10012</li>
-                    <li class="pt-2 text-white font-bold">(212) 555-0199</li>
+                    <li class="pt-4 text-white font-bold text-base">(212) 555-0199</li>
                 </ul>
             </div>
-
         </div>
-
-        <div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-white/10 text-center text-gray-600 text-xs uppercase tracking-widest">
+        <div class="max-w-7xl mx-auto px-8 mt-20 pt-8 border-t border-white/10 text-center text-gray-600 text-[10px] uppercase tracking-widest">
             &copy; 2026 Casa Pizza Inc. All rights reserved.
         </div>
-
     </footer>
 
-
     <!-- ORDER DRAWER -->
-
     <div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
-
     <aside id="cart-drawer" class="cart-drawer" aria-label="Your order" aria-hidden="true">
-
         <div class="cart-header">
-
             <div>
-                <span class="block text-[9px] uppercase tracking-[0.25em] text-black/40 font-bold mb-1">
-                    CASA PIZZA
-                </span>
-
-                <h2 class="text-2xl font-bold">
-                    Your Order
-                </h2>
-
-                <span id="cart-item-count" class="text-xs text-gray-400">
-                    0 items
-                </span>
+                <span class="block text-[9px] uppercase tracking-[0.25em] text-black/40 font-bold mb-2">CASA PIZZA</span>
+                <h2 class="text-2xl font-bold">Your Order</h2>
+                <span id="cart-item-count" class="text-xs text-gray-400 block mt-1">0 items</span>
             </div>
-
-            <button type="button" class="cart-close" onclick="closeCart()" aria-label="Close order">
-                &times;
-            </button>
-
+            <button type="button" class="cart-close" onclick="closeCart()" aria-label="Close order">&times;</button>
         </div>
-
         <div id="cart-items" class="cart-items">
-
             <div class="empty-cart">
                 <p>Your order is empty</p>
                 <span class="text-xs">Add your favorite pizza to get started.</span>
             </div>
-
         </div>
-
         <div class="cart-footer">
-
-            <div class="cart-total-row">
-                <span>Subtotal</span>
-                <span id="cart-subtotal">$0.00</span>
-            </div>
-
-            <div class="cart-total-row">
-                <span>Delivery Fee</span>
-                <span id="cart-delivery">$0.00</span>
-            </div>
-
-            <div class="cart-total-row final">
-                <span>Total</span>
-                <span id="cart-total">$0.00</span>
-            </div>
-
-            <button type="button" class="checkout-button" onclick="checkout()">
-                Continue to Checkout
-            </button>
-
-            <p class="text-center text-[10px] text-gray-400 mt-4">
-                Delivery fee: $5.00
-            </p>
-
+            <div class="cart-total-row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+            <div class="cart-total-row"><span>Delivery Fee</span><span id="cart-delivery">$0.00</span></div>
+            <div class="cart-total-row final"><span>Total</span><span id="cart-total">$0.00</span></div>
+            <button type="button" class="checkout-button" onclick="checkout()">Continue to Checkout</button>
+            <p class="text-center text-[10px] text-gray-400 mt-5">Delivery fee: $5.00</p>
         </div>
-
     </aside>
 
-
     <!-- JAVASCRIPT -->
-
     <script>
-
-        /* NAVBAR SCROLL EFFECT */
-
+        // Navbar Scroll Effect
         window.addEventListener('scroll', () => {
-
             const nav = document.getElementById('navbar');
-
             if (window.scrollY > 50) {
                 nav.classList.add('nav-scrolled');
-                nav.classList.remove('py-6');
-                nav.classList.add('py-4');
             } else {
                 nav.classList.remove('nav-scrolled');
-                nav.classList.remove('py-4');
-                nav.classList.add('py-6');
             }
-
         });
 
-
-        /* CLICKABLE MENU DROPDOWN */
-
+        // Clickable Menu Dropdown
         const menuToggle = document.getElementById('menu-toggle');
         const pizzaDropdown = document.getElementById('pizza-dropdown');
 
         menuToggle.addEventListener('click', function(event) {
-
             event.stopPropagation();
-
             const isOpen = pizzaDropdown.classList.toggle('open');
-
             menuToggle.setAttribute('aria-expanded', isOpen);
-
         });
-
-
-        /* CLOSE MENU WHEN CLICKING OUTSIDE */
 
         document.addEventListener('click', function(event) {
-
             if (!event.target.closest('.menu-item')) {
-
                 pizzaDropdown.classList.remove('open');
-
                 menuToggle.setAttribute('aria-expanded', 'false');
-
             }
-
         });
-
-
-        /* CLOSE MENU AFTER SELECTING A PIZZA */
 
         document.querySelectorAll('.dropdown-link').forEach(link => {
-
             link.addEventListener('click', function() {
-
                 pizzaDropdown.classList.remove('open');
-
                 menuToggle.setAttribute('aria-expanded', 'false');
-
             });
-
         });
 
-
-        /* PIZZA DATA */
-
+        // Pizza Data
         const pizzas = [
-
-            {
-                id: 1,
-                anchor: "burrata",
-                name: "Burrata & Pesto Pizza",
-                desc: "Fresh basil pesto, fresh tomato and mozzarella base sauce, creamy burrata, fresh cherry tomatoes, fresh basil leaves, virgin olive oil.",
-                price: "$24",
-                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/SW105900-011.webp?v=1796465889"
-            },
-
-            {
-                id: 2,
-                anchor: "quattro",
-                name: "Quattro Formaggi",
-                desc: "Gorgonzola dolce, mozzarella fior di latte, fontina valdostana, parmigiano reggiano, white truffle oil.",
-                price: "$24",
-                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/6fa3fcdabe833098712eb44a3f2ffaba.jpg?v=1796465889"
-            },
-
-            {
-                id: 3,
-                anchor: "pepperoni",
-                name: "Pepperoni",
-                desc: "Tomato pizza sauce, mozzarella cheese, pepperoni slices, olive oil, dried oregano, fresh basil.",
-                price: "$22",
-                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/4e8404aaa1bd7c63fc094273649bbb6b.jpg?v=1796465889"
-            },
-
-            {
-                id: 4,
-                anchor: "prosciutto",
-                name: "Prosciutto & Arugula Pizza",
-                desc: "Tomato sauce, fresh mozzarella cheese, prosciutto crudo (Italian cured ham), fresh arugula, extra virgin olive oil, parmesan shavings, freshly ground black pepper.",
-                price: "$26",
-                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/1d27218cb4531e362462662f462af645.jpg?v=1796469009"
-            },
-
-            {
-                id: 5,
-                anchor: "foresta",
-                name: "Foresta Pizza",
-                desc: "Creamy cheese, mushrooms, fresh herbs.",
-                price: "$23",
-                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/e32bd0503dc665a53c53ca13aee9cd11.jpg?v=1796469635"
-            },
-
-            {
-                id: 6,
-                anchor: "ham",
-                name: "Ham & Mushroom Pizza",
-                desc: "Tomato sauce, mozzarella cheese, sliced ham, fresh mushrooms, olive oil, dried oregano, black pepper.",
-                price: "$23",
-                image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/0a55f773f73233f119a695bdbc3e2fde.jpg?v=1796468809"
-            }
-
+            { id: 1, anchor: "burrata", name: "Burrata & Pesto Pizza", desc: "Fresh basil pesto, fresh tomato and mozzarella base sauce, creamy burrata, fresh cherry tomatoes, fresh basil leaves, virgin olive oil.", price: "$24", image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/SW105900-011.webp?v=1796465889" },
+            { id: 2, anchor: "quattro", name: "Quattro Formaggi", desc: "Gorgonzola dolce, mozzarella fior di latte, fontina valdostana, parmigiano reggiano, white truffle oil.", price: "$24", image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/6fa3fcdabe833098712eb44a3f2ffaba.jpg?v=1796465889" },
+            { id: 3, anchor: "pepperoni", name: "Pepperoni", desc: "Tomato pizza sauce, mozzarella cheese, pepperoni slices, olive oil, dried oregano, fresh basil.", price: "$22", image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/4e8404aaa1bd7c63fc094273649bbb6b.jpg?v=1796465889" },
+            { id: 4, anchor: "prosciutto", name: "Prosciutto & Arugula Pizza", desc: "Tomato sauce, fresh mozzarella cheese, prosciutto crudo (Italian cured ham), fresh arugula, extra virgin olive oil, parmesan shavings, freshly ground black pepper.", price: "$26", image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/1d27218cb4531e362462662f462af645.jpg?v=1796469009" },
+            { id: 5, anchor: "foresta", name: "Foresta Pizza", desc: "Creamy cheese, mushrooms, fresh herbs.", price: "$23", image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/e32bd0503dc665a53c53ca13aee9cd11.jpg?v=1796469635" },
+            { id: 6, anchor: "ham", name: "Ham & Mushroom Pizza", desc: "Tomato sauce, mozzarella cheese, sliced ham, fresh mushrooms, olive oil, dried oregano, black pepper.", price: "$23", image: "https://cdn.shopify.com/s/files/1/0809/4118/7243/files/0a55f773f73233f119a695bdbc3e2fde.jpg?v=1796468809" }
         ];
 
-
-        /* CART SETTINGS */
-
+        // Cart Settings
         const DELIVERY_FEE = 5;
-
         let cart = [];
 
-
-        /* LOAD PIZZA MENU */
-
+        // Load Pizza Menu
         function loadMenu() {
-
             const grid = document.getElementById('pizza-grid');
-
             if (!grid || grid.children.length > 0) return;
 
             for (const pizza of pizzas) {
-
                 const card = document.createElement('div');
-
                 card.id = pizza.anchor;
-
-                card.className = 'pizza-card rounded-sm overflow-hidden flex flex-col relative group scroll-mt-24';
+                card.className = 'pizza-card group';
 
                 card.innerHTML = `
-
-                    <div class="img-wrapper aspect-[4/3] bg-[#f5f0eb]">
-
-                        <img
-                            src="${pizza.image}"
-                            alt="${pizza.name}"
-                            loading="lazy"
-                            class="w-full h-full object-cover"
-                        >
-
-                        <!-- STEAM ANIMATION -->
+                    <div class="img-wrapper">
+                        <img src="${pizza.image}" alt="${pizza.name}" loading="lazy">
                         <div class="pizza-steam" aria-hidden="true">
-                            <span class="steam-wisp"></span>
-                            <span class="steam-wisp"></span>
-                            <span class="steam-wisp"></span>
-                            <span class="steam-wisp"></span>
+                            <span class="steam-wisp"></span><span class="steam-wisp"></span><span class="steam-wisp"></span><span class="steam-wisp"></span>
                         </div>
-
-                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-[#1a1a1a] px-3 py-1.5 rounded-full text-xs font-black shadow-sm border border-[#1a1a1a]/10">
+                        <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-md text-[#1a1a1a] px-3 py-1.5 rounded-full text-xs font-black shadow-sm border border-[#1a1a1a]/5 z-10">
                             ${pizza.price}
                         </div>
-
                     </div>
-
-                    <div class="p-6 flex flex-col flex-grow">
-
-                        <h3 class="text-xl font-black text-[#1a1a1a] mb-2 uppercase tracking-tight">
-                            ${pizza.name}
-                        </h3>
-
-                        <p class="text-[#1a1a1a]/50 text-sm mb-6 leading-relaxed flex-grow">
-                            ${pizza.desc}
-                        </p>
-
-                        <button
-                            type="button"
-                            onclick="addToCart(this, ${pizza.id})"
-                            class="w-full py-3 btn-primary rounded-full font-bold uppercase tracking-wider text-xs shadow-md flex items-center justify-center gap-2 group-btn"
-                        >
-
+                    <div class="p-7 flex flex-col flex-grow">
+                        <h3 class="text-xl font-black text-[#1a1a1a] mb-3 uppercase tracking-tight">${pizza.name}</h3>
+                        <p class="text-[#1a1a1a]/50 text-sm mb-8 leading-relaxed flex-grow">${pizza.desc}</p>
+                        <button type="button" onclick="addToCart(this, ${pizza.id})" class="w-full py-3.5 btn-primary rounded-full font-bold uppercase tracking-wider text-[11px] shadow-md flex items-center justify-center gap-2 group-btn">
                             <span>Add to Order</span>
-
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                class="h-3 w-3 transition-transform group-btn-hover:translate-x-1"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                                />
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transition-transform group-btn-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
-
                         </button>
-
                     </div>
-
                 `;
-
                 grid.appendChild(card);
-
             }
-
         }
 
-
-        /* ADD TO ORDER */
-
+        // Add to Order
         function addToCart(btn, pizzaId) {
-
             const pizza = pizzas.find(item => item.id === pizzaId);
-
             if (!pizza) return;
 
             const existingItem = cart.find(item => item.id === pizzaId);
-
             if (existingItem) {
                 existingItem.quantity++;
             } else {
-                cart.push({
-                    ...pizza,
-                    quantity: 1,
-                    numericPrice: Number(pizza.price.replace('$', ''))
-                });
+                cart.push({ ...pizza, quantity: 1, numericPrice: Number(pizza.price.replace('$', '')) });
             }
 
             renderCart();
             openCart();
 
             const originalText = btn.innerHTML;
-
             btn.innerHTML = `<span class="text-white">Added!</span>`;
             btn.style.backgroundColor = "#c23b22";
-
             setTimeout(() => {
                 btn.innerHTML = originalText;
                 btn.style.backgroundColor = "";
             }, 1500);
-
         }
 
-
-        /* RENDER CART */
-
+        // Render Cart
         function renderCart() {
-
             const cartItems = document.getElementById('cart-items');
-
             const itemCount = document.getElementById('cart-item-count');
-
             const subtotalElement = document.getElementById('cart-subtotal');
             const deliveryElement = document.getElementById('cart-delivery');
             const totalElement = document.getElementById('cart-total');
+            const navCount = document.getElementById('nav-cart-count');
 
             const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
-
-            const subtotal = cart.reduce((sum, item) => {
-                return sum + item.numericPrice * item.quantity;
-            }, 0);
-
+            const subtotal = cart.reduce((sum, item) => sum + item.numericPrice * item.quantity, 0);
             const delivery = cart.length > 0 ? DELIVERY_FEE : 0;
-
             const total = subtotal + delivery;
 
             itemCount.textContent = `${totalQuantity} ${totalQuantity === 1 ? 'item' : 'items'}`;
-
+            navCount.textContent = `(${totalQuantity})`;
             subtotalElement.textContent = formatPrice(subtotal);
             deliveryElement.textContent = formatPrice(delivery);
             totalElement.textContent = formatPrice(total);
 
             if (cart.length === 0) {
-
-                cartItems.innerHTML = `
-                    <div class="empty-cart">
-                        <p>Your order is empty</p>
-                        <span class="text-xs">Add your favorite pizza to get started.</span>
-                    </div>
-                `;
-
+                cartItems.innerHTML = `<div class="empty-cart"><p>Your order is empty</p><span class="text-xs">Add your favorite pizza to get started.</span></div>`;
                 return;
-
             }
 
             cartItems.innerHTML = cart.map(item => `
-
                 <div class="cart-item">
-
                     <img src="${item.image}" alt="${item.name}">
-
                     <div>
-
-                        <h3 class="cart-item-name">
-                            ${item.name}
-                        </h3>
-
-                        <p class="cart-item-price">
-                            ${formatPrice(item.numericPrice)} each
-                        </p>
-
+                        <h3 class="cart-item-name">${item.name}</h3>
+                        <p class="cart-item-price">${formatPrice(item.numericPrice)} each</p>
                         <div class="quantity-control">
-
-                            <button
-                                type="button"
-                                onclick="changeQuantity(${item.id}, -1)"
-                                aria-label="Decrease quantity"
-                            >
-                                −
-                            </button>
-
+                            <button type="button" onclick="changeQuantity(${item.id}, -1)" aria-label="Decrease quantity">−</button>
                             <span>${item.quantity}</span>
-
-                            <button
-                                type="button"
-                                onclick="changeQuantity(${item.id}, 1)"
-                                aria-label="Increase quantity"
-                            >
-                                +
-                            </button>
-
+                            <button type="button" onclick="changeQuantity(${item.id}, 1)" aria-label="Increase quantity">+</button>
                         </div>
-
-                        <button
-                            type="button"
-                            class="remove-item"
-                            onclick="removeItem(${item.id})"
-                        >
-                            Remove
-                        </button>
-
+                        <button type="button" class="remove-item" onclick="removeItem(${item.id})">Remove</button>
                     </div>
-
                 </div>
-
             `).join('');
-
         }
 
-
-        /* FORMAT PRICE */
-
-        function formatPrice(amount) {
-            return '$' + amount.toFixed(2);
-        }
-
-
-        /* CHANGE QUANTITY */
+        function formatPrice(amount) { return '$' + amount.toFixed(2); }
 
         function changeQuantity(pizzaId, change) {
-
             const item = cart.find(item => item.id === pizzaId);
-
             if (!item) return;
-
             item.quantity += change;
-
-            if (item.quantity <= 0) {
-                cart = cart.filter(item => item.id !== pizzaId);
-            }
-
+            if (item.quantity <= 0) cart = cart.filter(item => item.id !== pizzaId);
             renderCart();
-
         }
-
-
-        /* REMOVE ITEM */
 
         function removeItem(pizzaId) {
-
             cart = cart.filter(item => item.id !== pizzaId);
-
             renderCart();
-
         }
-
-
-        /* OPEN CART */
 
         function openCart() {
-
             document.getElementById('cart-overlay').classList.add('open');
-
             document.getElementById('cart-drawer').classList.add('open');
-
             document.getElementById('cart-drawer').setAttribute('aria-hidden', 'false');
-
             document.body.style.overflow = 'hidden';
-
         }
-
-
-        /* CLOSE CART */
 
         function closeCart() {
-
             document.getElementById('cart-overlay').classList.remove('open');
-
             document.getElementById('cart-drawer').classList.remove('open');
-
             document.getElementById('cart-drawer').setAttribute('aria-hidden', 'true');
-
             document.body.style.overflow = '';
-
         }
-
-
-        /* CLOSE CART WITH ESCAPE */
 
         document.addEventListener('keydown', function(event) {
-
-            if (event.key === 'Escape') {
-                closeCart();
-            }
-
+            if (event.key === 'Escape') closeCart();
         });
-
-
-        /* CHECKOUT PLACEHOLDER */
 
         function checkout() {
-
             if (cart.length === 0) return;
-
             alert('Your order is ready. Connect a checkout or ordering system to accept orders.');
-
         }
-
-
-        /* PIZZA GRID NAVIGATION BUTTONS */
 
         function scrollPizzaGrid(direction) {
-
             const grid = document.getElementById('pizza-grid');
-
             const firstCard = grid.querySelector('.pizza-card');
-
             if (!firstCard) return;
-
-            const cardWidth = firstCard.offsetWidth + 32;
-
-            grid.scrollBy({
-                left: direction * cardWidth,
-                behavior: 'smooth'
-            });
-
+            const cardWidth = firstCard.offsetWidth + 40;
+            grid.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
         }
 
-
-        /* INITIALIZE */
-
         document.addEventListener('DOMContentLoaded', function() {
-
             loadMenu();
             renderCart();
-
         });
-
     </script>
-
 </body>
 </html>
