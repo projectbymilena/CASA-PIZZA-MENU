@@ -70,6 +70,10 @@
             background-color: var(--color-text);
             color: #fff;
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
         }
 
         .btn-primary:hover {
@@ -187,6 +191,9 @@
             border-radius: 8px;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
 
         .pizza-card:hover {
@@ -199,6 +206,7 @@
             position: relative;
             aspect-ratio: 4/3;
             background: #f3f0ea;
+            flex-shrink: 0;
         }
 
         .img-wrapper img {
@@ -531,13 +539,10 @@
             </div>
 
             <div class="hidden md:flex gap-12 text-xs font-bold uppercase tracking-widest text-[#1a1a1a]/60">
-                <a href="#craft" class="hover:text-[#1a1a1a] transition-colors">Craft</a>
-                <a href="#ingredients" class="hover:text-[#1a1a1a] transition-colors">Ingredients</a>
-                <a href="#story" class="hover:text-[#1a1a1a] transition-colors">Story</a>
+                <!-- Removed Craft, Ingredients, Story as requested -->
             </div>
 
             <div class="flex gap-4 items-center">
-                <button class="text-xs font-bold uppercase tracking-widest hover:text-[#c23b22] transition-colors hidden sm:block">Log In</button>
                 <button onclick="openCart()" class="bg-[#1a1a1a] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-[#c23b22] transition-all flex items-center gap-2">
                     Order <span id="nav-cart-count">(0)</span>
                 </button>
@@ -580,14 +585,39 @@
         </div>
     </section>
 
-    <!-- INTRO STRIP -->
-    <section id="craft" class="py-20 bg-[var(--color-cream)]">
-        <div class="max-w-4xl mx-auto text-center px-6">
-            <span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#1a1a1a]/40 mb-4">Our Philosophy</span>
-            <h2 class="text-3xl md:text-4xl font-medium mb-6">Simple ingredients. Extraordinary flavour.</h2>
-            <p class="text-[#1a1a1a]/60 leading-relaxed max-w-2xl mx-auto">
-                We believe a great pizza begins with quality ingredients, careful preparation and the warmth of sharing something delicious. Every pizza is made to bring a little piece of Italy to your table.
-            </p>
+    <!-- INTERESTING SECTION (NEW) -->
+    <section class="py-24 bg-[var(--color-cream)]">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="space-y-4">
+                    <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-6">
+                        <svg class="w-8 h-8 text-[#c23b22]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold uppercase tracking-tight">48 Hour Rest</h3>
+                    <p class="text-sm text-[#1a1a1a]/60 leading-relaxed">Our dough is hand-stretched and rested for a full 48 hours to develop complex flavors and perfect texture.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-6">
+                        <svg class="w-8 h-8 text-[#c23b22]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold uppercase tracking-tight">Local Ingredients</h3>
+                    <p class="text-sm text-[#1a1a1a]/60 leading-relaxed">We source the finest local ingredients daily to ensure every bite delivers authentic Italian flavor.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-6">
+                        <svg class="w-8 h-8 text-[#c23b22]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold uppercase tracking-tight">Wood Fired</h3>
+                    <p class="text-sm text-[#1a1a1a]/60 leading-relaxed">Baked in our traditional wood-fired oven at 900°F for that perfect char and smoky aroma.</p>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -744,7 +774,7 @@
                     <div class="p-7 flex flex-col flex-grow">
                         <h3 class="text-xl font-black text-[#1a1a1a] mb-3 uppercase tracking-tight">${pizza.name}</h3>
                         <p class="text-[#1a1a1a]/50 text-sm mb-8 leading-relaxed flex-grow">${pizza.desc}</p>
-                        <button type="button" onclick="addToCart(this, ${pizza.id})" class="w-full py-3.5 btn-primary rounded-full font-bold uppercase tracking-wider text-[11px] shadow-md flex items-center justify-center gap-2 group-btn">
+                        <button type="button" onclick="addToCart(this, ${pizza.id})" class="w-full py-3.5 btn-primary rounded-full font-bold uppercase tracking-wider text-[11px] shadow-md mt-auto">
                             <span>Add to Order</span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transition-transform group-btn-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
