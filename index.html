@@ -461,6 +461,277 @@
             margin-bottom: 10px;
         }
 
+        /* CUSTOMER REVIEWS SECTION */
+        
+        .pizza-reviews {
+            width: 100%;
+            padding: 110px 30px;
+            background: #f7f5f0;
+            color: #171717;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow: hidden;
+        }
+
+        .reviews-container {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .reviews-eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            color: #a43a2c;
+            margin-bottom: 20px;
+        }
+
+        .reviews-header h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .reviews-header h2 em {
+            color: #a43a2c;
+            font-weight: 400;
+        }
+
+        .reviews-header > p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 18px;
+            letter-spacing: .4px;
+        }
+
+        .overall-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            text-align: left;
+        }
+
+        .rating-number {
+            font-family: Georgia, serif;
+            font-size: 43px;
+        }
+
+        .rating-stars {
+            color: #c58b36;
+            font-size: 17px;
+            letter-spacing: 3px;
+        }
+
+        .rating-details span {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .reviews-carousel-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .reviews-track {
+            display: grid;
+            grid-auto-columns: calc((100% - 44px) / 3);
+            grid-auto-flow: column;
+            gap: 22px;
+            width: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 8px 2px 15px;
+        }
+
+        .reviews-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .review-card {
+            min-width: 0;
+            background: #fff;
+            padding: 32px 29px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #ece9e2;
+            scroll-snap-align: start;
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.07);
+        }
+
+        .review-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .review-stars {
+            color: #c58b36;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .review-verified {
+            font-size: 8px;
+            letter-spacing: 1.3px;
+            color: #999;
+            white-space: nowrap;
+        }
+
+        .review-quote {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            line-height: 1.7;
+            color: #393939;
+            margin: 27px 0;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 19px;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            background: #a43a2c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, serif;
+            font-size: 17px;
+        }
+
+        .review-author h3 {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .review-author span {
+            display: block;
+            color: #999;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .review-arrow {
+            position: absolute;
+            z-index: 2;
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            border: 1px solid #dedbd3;
+            background: #fff;
+            color: #222;
+            font-size: 21px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .25s, color .25s, border-color .25s;
+        }
+
+        .review-arrow:hover {
+            background: #a43a2c;
+            color: #fff;
+            border-color: #a43a2c;
+        }
+
+        .review-prev {
+            left: -58px;
+        }
+
+        .review-next {
+            right: -58px;
+        }
+
+        .reviews-bottom {
+            margin-top: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .review-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .review-dot {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #d5d0c7;
+            cursor: pointer;
+            transition: all .3s ease;
+        }
+
+        .review-dot.active {
+            width: 25px;
+            border-radius: 10px;
+            background: #a43a2c;
+        }
+
+        .reviews-bottom-text {
+            color: #999;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .pizza-reviews .reviews-header,
+        .pizza-reviews .review-card,
+        .pizza-reviews .reviews-bottom {
+            animation: reviewFadeIn .8s ease both;
+        }
+
+        .pizza-reviews .review-card:nth-child(2) {
+            animation-delay: .12s;
+        }
+
+        .pizza-reviews .review-card:nth-child(3) {
+            animation-delay: .24s;
+        }
+
+        @keyframes reviewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         /* MOBILE */
 
         @media (max-width: 767px) {
@@ -491,10 +762,64 @@
                 padding-left: 24px;
                 padding-right: 24px;
             }
+            
+            /* Reviews Mobile */
+            .pizza-reviews {
+                padding: 75px 20px;
+            }
+
+            .reviews-header {
+                margin-bottom: 40px;
+            }
+
+            .reviews-header h2 {
+                letter-spacing: -1px;
+            }
+
+            .reviews-track {
+                grid-auto-columns: 100%;
+                gap: 15px;
+            }
+
+            .review-card {
+                padding: 27px 23px;
+                min-height: 270px;
+            }
+
+            .review-arrow {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+
+            .review-prev {
+                left: -10px;
+            }
+
+            .review-next {
+                right: -10px;
+            }
+
+            .reviews-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .reviews-bottom-text {
+                text-align: center;
+                font-size: 8px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
             .steam-wisp { animation: none; display: none; }
+            .pizza-reviews *,
+            .pizza-reviews *::before,
+            .pizza-reviews *::after {
+                animation: none !important;
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
             * { transition-duration: 0.01ms !important; }
         }
     </style>
@@ -645,6 +970,126 @@
             </div>
         </div>
     </main>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section class="pizza-reviews" id="customer-reviews">
+        <div class="reviews-container">
+            <!-- SECTION HEADER -->
+            <div class="reviews-header">
+                <span class="reviews-eyebrow">WHAT OUR CUSTOMERS SAY</span>
+                <h2>GOOD PIZZA.<br><em>GREAT MEMORIES.</em></h2>
+                <p>Made with passion. Loved by everyone.</p>
+
+                <div class="overall-rating">
+                    <span class="rating-number">5.0</span>
+                    <div class="rating-details">
+                        <div class="rating-stars">★★★★★</div>
+                        <span>Customer love, one slice at a time</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW CAROUSEL -->
+            <div class="reviews-carousel-wrapper">
+                <button class="review-arrow review-prev" aria-label="Previous reviews">&#8592;</button>
+
+                <div class="reviews-track" id="pizzaReviewsTrack">
+                    <!-- REVIEW 1 -->
+                    <article class="review-card">
+                        <div class="review-card-top">
+                            <span class="review-stars">★★★★★</span>
+                            <span class="review-verified">CUSTOMER REVIEW</span>
+                        </div>
+                        <p class="review-quote">
+                            “Absolutely delicious! The crust was perfectly crispy,
+                            the ingredients tasted so fresh, and every bite was amazing.
+                            Definitely ordering again!”
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">A</div>
+                            <div>
+                                <h3>Anna M.</h3>
+                                <span>Pizza lover</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- REVIEW 2 -->
+                    <article class="review-card">
+                        <div class="review-card-top">
+                            <span class="review-stars">★★★★★</span>
+                            <span class="review-verified">CUSTOMER REVIEW</span>
+                        </div>
+                        <p class="review-quote">
+                            “One of the best pizzas I've tried! Beautifully prepared,
+                            full of flavour, and delivered warm. You can really taste
+                            the quality.”
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">D</div>
+                            <div>
+                                <h3>Daniel R.</h3>
+                                <span>Regular customer</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- REVIEW 3 -->
+                    <article class="review-card">
+                        <div class="review-card-top">
+                            <span class="review-stars">★★★★★</span>
+                            <span class="review-verified">CUSTOMER REVIEW</span>
+                        </div>
+                        <p class="review-quote">
+                            “Amazing flavours and excellent service. The pizza arrived
+                            fresh, hot, and looked just as beautiful as it tasted.
+                            Highly recommended!”
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">S</div>
+                            <div>
+                                <h3>Sofia K.</h3>
+                                <span>Happy customer</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- REVIEW 4 -->
+                    <article class="review-card">
+                        <div class="review-card-top">
+                            <span class="review-stars">★★★★★</span>
+                            <span class="review-verified">CUSTOMER REVIEW</span>
+                        </div>
+                        <p class="review-quote">
+                            “The perfect combination of fresh ingredients and a
+                            delicious crust. This is officially my new favourite
+                            pizza place!”
+                        </p>
+                        <div class="review-author">
+                            <div class="review-avatar">M</div>
+                            <div>
+                                <h3>Michael T.</h3>
+                                <span>Pizza enthusiast</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <button class="review-arrow review-next" aria-label="Next reviews">&#8594;</button>
+            </div>
+
+            <!-- CAROUSEL INDICATORS -->
+            <div class="reviews-bottom">
+                <div class="review-dots" id="pizzaReviewDots">
+                    <button class="review-dot active" aria-label="Show review 1"></button>
+                    <button class="review-dot" aria-label="Show review 2"></button>
+                    <button class="review-dot" aria-label="Show review 3"></button>
+                    <button class="review-dot" aria-label="Show review 4"></button>
+                </div>
+                <span class="reviews-bottom-text">THANK YOU FOR BEING PART OF OUR STORY.</span>
+            </div>
+        </div>
+    </section>
 
     <!-- FOOTER (Professional & Dynamic) -->
     <footer class="bg-[#1a1a1a] text-[#ffffff] pt-20 pb-10 mt-12">
@@ -920,6 +1365,75 @@
             const cardWidth = firstCard.offsetWidth + 40;
             grid.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
         }
+
+        // Reviews Carousel Logic
+        (function () {
+            const track = document.getElementById("pizzaReviewsTrack");
+            const dotsContainer = document.getElementById("pizzaReviewDots");
+            const section = document.getElementById("customer-reviews");
+
+            if (!track || !dotsContainer || !section) return;
+
+            const cards = Array.from(track.querySelectorAll(".review-card"));
+            const dots = Array.from(dotsContainer.querySelectorAll(".review-dot"));
+            const prev = section.querySelector(".review-prev");
+            const next = section.querySelector(".review-next");
+
+            let currentIndex = 0;
+
+            function getCardWidth() {
+                const card = cards[0];
+                const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                return card.getBoundingClientRect().width + gap;
+            }
+
+            function updateCarousel(index) {
+                currentIndex = Math.max(0, Math.min(index, cards.length - 1));
+
+                track.scrollTo({
+                    left: currentIndex * getCardWidth(),
+                    behavior: "smooth"
+                });
+
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle("active", i === currentIndex);
+                });
+            }
+
+            prev.addEventListener("click", () => {
+                updateCarousel(currentIndex - 1);
+            });
+
+            next.addEventListener("click", () => {
+                updateCarousel(currentIndex + 1);
+            });
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener("click", () => updateCarousel(i));
+            });
+
+            let scrollTimeout;
+
+            track.addEventListener("scroll", () => {
+                clearTimeout(scrollTimeout);
+
+                scrollTimeout = setTimeout(() => {
+                    const width = getCardWidth();
+                    if (width > 0) {
+                        const index = Math.round(track.scrollLeft / width);
+                        currentIndex = Math.min(index, cards.length - 1);
+
+                        dots.forEach((dot, i) => {
+                            dot.classList.toggle("active", i === currentIndex);
+                        });
+                    }
+                }, 80);
+            });
+
+            window.addEventListener("resize", () => {
+                updateCarousel(currentIndex);
+            });
+        })();
 
         document.addEventListener('DOMContentLoaded', function() {
             loadMenu();
