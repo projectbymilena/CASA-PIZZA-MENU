@@ -52,6 +52,64 @@
             border-radius: 4px;
         }
 
+        /* MARQUEE STYLES */
+        .pizza-marquee {
+            width: 100%;
+            overflow: hidden;
+            background: #E87532;
+            padding: 18px 0;
+            white-space: nowrap;
+            position: relative;
+            z-index: 60;
+        }
+
+        .pizza-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: pizza-scroll 22s linear infinite;
+        }
+
+        .pizza-marquee-content {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+            padding-right: 45px;
+        }
+
+        .pizza-marquee-title {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .pizza-marquee-text {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes pizza-scroll {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .pizza-marquee-title {
+                font-size: 23px;
+            }
+
+            .pizza-marquee-text {
+                font-size: 12px;
+            }
+        }
+
         /* NAVIGATION */
 
         .nav-minimal {
@@ -826,6 +884,25 @@
 </head>
 
 <body class="min-h-screen flex flex-col">
+
+    <!-- RUNNING LINE MARQUEE -->
+    <div class="pizza-marquee">
+        <div class="pizza-marquee-track">
+          <div class="pizza-marquee-content">
+            <span class="pizza-marquee-title">CASA PIZZA</span>
+            <span class="pizza-marquee-text">✦ ORDER YOUR PIZZA NOW</span>
+            <span class="pizza-marquee-title">CASA PIZZA</span>
+            <span class="pizza-marquee-text">✦ ORDER YOUR PIZZA NOW</span>
+          </div>
+    
+          <div class="pizza-marquee-content" aria-hidden="true">
+            <span class="pizza-marquee-title">CASA PIZZA</span>
+            <span class="pizza-marquee-text">✦ ORDER YOUR PIZZA NOW</span>
+            <span class="pizza-marquee-title">CASA PIZZA</span>
+            <span class="pizza-marquee-text">✦ ORDER YOUR PIZZA NOW</span>
+          </div>
+        </div>
+    </div>
 
     <!-- NAVIGATION -->
     <nav id="navbar" class="fixed w-full z-50 nav-minimal px-8 py-6 bg-white/90 backdrop-blur-sm">
