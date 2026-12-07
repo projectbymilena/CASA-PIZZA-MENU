@@ -830,6 +830,10 @@
             background-color: #C23A23;
             padding: 32px 0;
             white-space: nowrap;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
         }
 
         .casa-marquee-track {
@@ -895,7 +899,7 @@
     </style>
 </head>
 
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col pt-[72px] md:pt-[96px]">
 
     <!-- MARQUEE -->
     <div class="casa-marquee">
@@ -919,7 +923,7 @@
       </div>
 
     <!-- NAVIGATION -->
-    <nav id="navbar" class="fixed w-full z-50 nav-minimal px-8 py-6 bg-white/90 backdrop-blur-sm">
+    <nav id="navbar" class="fixed w-full z-50 nav-minimal px-8 py-6 bg-white/90 backdrop-blur-sm" style="top: 72px;">
         <div class="max-w-[1600px] mx-auto flex justify-between items-center">
             <div class="flex items-center gap-8">
                 <a href="#" class="text-lg font-black tracking-tighter uppercase text-[#1a1a1a] whitespace-nowrap hover:opacity-80 transition-opacity">
